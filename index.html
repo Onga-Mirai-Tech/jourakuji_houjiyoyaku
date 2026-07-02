@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常楽寺 LINEで法事予約アプリ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            /* 和風な落ち着いた背景色 */
+            background-color: #f5f5f0;
+            color: #333;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            background-color: #ffffff;
+            transition: border-color 0.15s ease-in-out;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #06C755;
+            box-shadow: 0 0 0 3px rgba(6, 199, 85, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <div class="max-w-xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+        
+        <!-- ヘッダー -->
+        <div class="bg-stone-800 text-white p-6 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-wider">常楽寺</h1>
+            <p class="mt-2 text-sm text-stone-300">LINEで法事予約アプリ</p>
+        </div>
+
+        <!-- フォーム部分 -->
+        <div class="p-6 md:p-8">
+            <p class="mb-6 text-sm text-gray-600 bg-green-50 p-3 rounded border border-green-200">
+                必要事項を入力し、「LINEを開いて送信する」ボタンを押してください。<br>
+                お寺のLINEアカウントが立ち上がり、<b>入力内容が自動でメッセージ欄にセットされます</b>ので、そのまま送信ボタンを押してください。
+            </p>
+
+            <form id="reservationForm" class="space-y-6">
+                
+                <!-- 1. お名前 -->
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-gray-700" for="name">
+                        １. お問い合わせの方のお名前 <span class="text-red-500 text-xs ml-1">必須</span>
+                    </label>
+                    <input type="text" id="name" class="form-input" placeholder="例）山田 太郎" required>
+                </div>
+
+                <!-- 2. 電話番号 -->
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-gray-700" for="phone">
+                        ２. お電話番号 <span class="text-red-500 text-xs ml-1">必須</span>
+                    </label>
+                    <input type="tel" id="phone" class="form-input" placeholder="例）090-0000-0000" required>
+                </div>
+
+                <!-- 3. どなたの法事か -->
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-gray-700" for="purpose">
+                        ３. どなたの法事ですか？ <span class="text-red-500 text-xs ml-1">必須</span>
+                    </label>
+                    <input type="text" id="purpose" class="form-input" placeholder="例）山田 太郎の3回忌" required>
+                    <p class="text-xs text-gray-500 mt-1">※故人のお名前は本名でご入力ください。</p>
+                </div>
+
+                <!-- 4. ご希望の日時 -->
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-gray-700">
+                        ４. ご希望の日時
+                    </label>
+                    <p class="text-xs text-gray-500 mb-2">※時間は9:00～16:00（30分単位）でお選びいただけます。<br>※第2・第3希望の入力は任意です。</p>
+                    
+                    <div class="space-y-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <!-- 第1希望 -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1 text-gray-700" for="date1">第1希望 <span class="text-red-500 text-xs ml-1">必須</span></label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="date" id="date1" class="form-input sm:w-1/2" required>
+                                <select id="time1" class="form-input sm:w-1/2 time-select" required>
+                                    <option value="" disabled selected>時間を選択</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- 第2希望 -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1 text-gray-700" for="date2">第2希望 <span class="text-gray-400 text-xs ml-1">任意</span></label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="date" id="date2" class="form-input sm:w-1/2">
+                                <select id="time2" class="form-input sm:w-1/2 time-select">
+                                    <option value="">時間を選択</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- 第3希望 -->
+                        <div>
+                            <label class="block text-sm font-bold mb-1 text-gray-700" for="date3">第3希望 <span class="text-gray-400 text-xs ml-1">任意</span></label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="date" id="date3" class="form-input sm:w-1/2">
+                                <select id="time3" class="form-input sm:w-1/2 time-select">
+                                    <option value="">時間を選択</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. ご希望の場所 -->
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-gray-700">
+                        ５. ご希望の場所 <span class="text-red-500 text-xs ml-1">必須</span>
+                    </label>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="radio" name="place" value="お寺" class="w-5 h-5 text-green-600 border-gray-300 focus:ring-green-500">
+                            <span class="ml-2 text-gray-700 font-medium">お寺</span>
+                        </label>
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="radio" name="place" value="自宅" class="w-5 h-5 text-green-600 border-gray-300 focus:ring-green-500" checked>
+                            <span class="ml-2 text-gray-700 font-medium">自宅</span>
+                        </label>
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="radio" name="place" value="斎場" class="w-5 h-5 text-green-600 border-gray-300 focus:ring-green-500">
+                            <span class="ml-2 text-gray-700 font-medium">斎場</span>
+                        </label>
+                    </div>
+
+                    <!-- お寺を選択した際のお知らせメッセージ (初期状態は非表示) -->
+                    <div id="templeNotice" class="hidden mt-4 p-4 bg-orange-50 border border-orange-200 rounded-lg text-sm text-orange-800">
+                        <div class="font-bold flex items-center mb-1">
+                            <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            お寺での法事をご希望の方へ
+                        </div>
+                        <p class="ml-6">
+                            当日は、<strong>お供え（お菓子と果物）</strong>と<strong>お花（一対）</strong>のご準備をお願いいたします。
+                        </p>
+                    </div>
+
+                    <!-- 斎場を選択した際のお知らせメッセージ (初期状態は非表示) -->
+                    <div id="hallNotice" class="hidden mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800">
+                        <div class="font-bold flex items-center mb-1">
+                            <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            斎場での法事をご希望の方へ
+                        </div>
+                        <p class="ml-6">
+                            斎場の予約は<strong>ご自身で</strong>行っていただきますようお願いいたします。<br>
+                            また、下の「６. 会場の住所」欄には<strong>斎場名も併せて</strong>ご入力ください。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 6. 会場の住所 -->
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-gray-700" for="address">
+                        ６. 会場の住所 <span class="text-red-500 text-xs ml-1">必須</span>
+                    </label>
+                    <p class="text-xs text-gray-500 mb-2">※「お寺」を選択すると自動入力されます。</p>
+                    <input type="text" id="address" class="form-input" placeholder="例）福岡県〇〇市〇〇町1-2-3" required>
+                </div>
+
+                <!-- 7. 参加人数 -->
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-gray-700" for="people">
+                        ７. おおよその参加人数 <span class="text-red-500 text-xs ml-1">必須</span>
+                    </label>
+                    <div class="flex items-center">
+                        <input type="number" id="people" class="form-input w-32 text-right" placeholder="例）10" required min="1">
+                        <span class="ml-2 text-gray-700">名</span>
+                    </div>
+                </div>
+
+                <!-- 8. 備考欄 -->
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-gray-700" for="remarks">
+                        ８. 備考欄 <span class="text-gray-400 text-xs ml-1">任意</span>
+                    </label>
+                    <textarea id="remarks" class="form-input h-24" placeholder="ご質問やご要望などがありましたらご記入ください"></textarea>
+                </div>
+
+                <!-- 送信ボタン -->
+                <div class="pt-6">
+                    <button type="button" onclick="submitForm()" class="w-full bg-[#06C755] hover:bg-[#05b34c] text-white font-bold py-4 px-4 rounded-lg shadow-md transition duration-200 flex justify-center items-center text-lg">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21.543 7.104c0-3.619-3.663-6.55-8.17-6.55s-8.17 2.931-8.17 6.55c0 3.25 2.938 5.962 6.947 6.471.272.057.64.174.774.404.12.206.079.526.038.745l-.176.992c-.053.33-.247 1.01.884.534 1.13-.476 6.096-3.585 8.163-6.027.608-.755 1.71-2.023 1.71-3.119zm-13.67 1.488H5.703a.525.525 0 0 1-.525-.525V6.762c0-.289.236-.525.525-.525h2.17c.29 0 .525.236.525.525v1.305c0 .289-.235.525-.525.525zm3.843 0h-2.17a.525.525 0 0 1-.525-.525V6.762c0-.289.236-.525.525-.525h2.17c.289 0 .524.236.524.525v1.305c0 .289-.235.525-.524.525zm3.626 0h-.841v-.465h.841c.29 0 .525-.235.525-.525v-.373h-1.366v-.466h1.366v-.373c0-.29-.235-.525-.525-.525h-2.17a.525.525 0 0 0-.525.525v2.853c0 .289.236.525.525.525h2.17c.29 0 .525-.236.525-.525v-.128a.525.525 0 0 0-.525-.525zm3.254-1.831c0 .289-.235.525-.524.525h-1.33v1.306c0 .289-.236.525-.525.525h-.646a.525.525 0 0 1-.525-.525V6.762c0-.289.236-.525.525-.525h.646c.289 0 .525.236.525.525v1.272h1.33v-1.272c0-.289.235-.525.524-.525h.646c.29 0 .525.236.525.525v2.853c0 .289-.236.525-.525.525h-.646a.525.525 0 0 1-.525-.525v-.427z"/>
+                        </svg>
+                        LINEを開いて送信する
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- カスタムモーダル (アラートの代わり) -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-white rounded-lg p-6 max-w-sm w-full text-center shadow-2xl">
+            <h3 id="modalTitle" class="text-lg font-bold mb-4 text-gray-800">確認</h3>
+            <p id="modalMessage" class="text-sm text-gray-600 mb-6 whitespace-pre-line"></p>
+            <button id="modalBtn" class="bg-stone-800 text-white px-6 py-2 rounded shadow hover:bg-stone-700 transition">OK</button>
+        </div>
+    </div>
+
+    <script>
+        const TEMPLE_ADDRESS = "福岡県遠賀郡遠賀町鬼津2046";
+        const LINE_ID = "@966oioaq"; // お寺のLINE公式アカウントID
+
+        // 時間選択肢の生成 (9:00 ~ 16:00, 30分単位)
+        const timeOptions = [];
+        for (let h = 9; h <= 16; h++) {
+            ['00', '30'].forEach(m => {
+                if (h === 16 && m === '30') return; // 16:30は除外
+                timeOptions.push(`${h.toString().padStart(2, '0')}:${m}`);
+            });
+        }
+        document.querySelectorAll('.time-select').forEach(select => {
+            timeOptions.forEach(time => {
+                const option = document.createElement('option');
+                option.value = time;
+                option.textContent = time;
+                select.appendChild(option);
+            });
+        });
+
+        // 「ご希望の場所」の変更を監視し、住所を自動入力・お知らせを表示
+        document.querySelectorAll('input[name="place"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const addressInput = document.getElementById('address');
+                const templeNotice = document.getElementById('templeNotice');
+                const hallNotice = document.getElementById('hallNotice');
+
+                // 一旦すべてのお知らせを非表示にする
+                templeNotice.classList.add('hidden');
+                hallNotice.classList.add('hidden');
+
+                if (this.value === 'お寺') {
+                    // お寺を選んだ時の処理
+                    addressInput.value = TEMPLE_ADDRESS;
+                    addressInput.readOnly = true;
+                    addressInput.classList.add('bg-gray-100', 'text-gray-600');
+                    addressInput.placeholder = "例）福岡県〇〇市〇〇町1-2-3";
+                    templeNotice.classList.remove('hidden'); // お知らせを表示
+                } else if (this.value === '斎場') {
+                    // 斎場を選んだ時の処理
+                    if (addressInput.value === TEMPLE_ADDRESS) {
+                        addressInput.value = '';
+                    }
+                    addressInput.readOnly = false;
+                    addressInput.classList.remove('bg-gray-100', 'text-gray-600');
+                    addressInput.placeholder = "例）〇〇メモリアルホール（福岡県〇〇市...）";
+                    hallNotice.classList.remove('hidden'); // お知らせを表示
+                } else {
+                    // お寺、斎場以外（自宅）を選んだ時の処理
+                    if (addressInput.value === TEMPLE_ADDRESS) {
+                        addressInput.value = '';
+                    }
+                    addressInput.readOnly = false;
+                    addressInput.classList.remove('bg-gray-100', 'text-gray-600');
+                    addressInput.placeholder = "例）福岡県〇〇市〇〇町1-2-3";
+                }
+            });
+        });
+
+        // カスタムモーダルの表示関数
+        function showModal(title, message, callback = null) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            const modal = document.getElementById('modal');
+            const btn = document.getElementById('modalBtn');
+            
+            modal.classList.remove('hidden');
+            
+            // 既存のイベントリスナーを削除して新しく追加（重複防止）
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+            
+            newBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+                if (callback) callback();
+            });
+        }
+
+        // 送信ボタンが押された時の処理
+        function submitForm() {
+            // 値の取得
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const purpose = document.getElementById('purpose').value.trim();
+            
+            const date1 = document.getElementById('date1').value;
+            const time1 = document.getElementById('time1').value;
+            const date2 = document.getElementById('date2').value;
+            const time2 = document.getElementById('time2').value;
+            const date3 = document.getElementById('date3').value;
+            const time3 = document.getElementById('time3').value;
+            
+            const place = document.querySelector('input[name="place"]:checked').value;
+            const address = document.getElementById('address').value.trim();
+            const people = document.getElementById('people').value.trim();
+            const remarks = document.getElementById('remarks').value.trim();
+
+            // 必須項目のチェック
+            if (!name || !phone || !purpose || !date1 || !time1 || !address || !people) {
+                showModal('入力エラー', '必須項目（第1希望日時を含む）をすべて入力してください。');
+                return;
+            }
+
+            // 日時のテキスト組み立て
+            const dt1 = `${date1} ${time1}`;
+            const dt2 = (date2 && time2) ? `${date2} ${time2}` : (date2 || time2) ? `${date2} ${time2}`.trim() : 'なし';
+            const dt3 = (date3 && time3) ? `${date3} ${time3}` : (date3 || time3) ? `${date3} ${time3}`.trim() : 'なし';
+            
+            let datetimeText = `第1希望 ${dt1}`;
+            if (dt2 !== 'なし' || dt3 !== 'なし') {
+                datetimeText += `\n　第2希望 ${dt2}`;
+                datetimeText += `\n　第3希望 ${dt3}`;
+            }
+
+            // LINE送信用メッセージの作成
+            let message = `【法事予約の送信内容】
+お名前：${name}
+電話番号：${phone}
+対象の法事：${purpose}
+ご希望の日時：
+　${datetimeText}
+ご希望の場所：${place}
+会場の住所：${address}
+参加人数：${people}名`;
+
+            // 備考欄があれば追加
+            if (remarks) {
+                message += `\n備考：\n${remarks}`;
+            }
+
+            // 注意事項を追加
+            message += `\n\n※予約はまだ確定していません。お寺からの連絡をお待ちください。`;
+
+            // LINEの送信URLを生成 (公式アカウントのトーク画面にテキスト入力済みの状態で遷移)
+            const encodedMessage = encodeURIComponent(message);
+            const lineUrl = `https://line.me/R/oaMessage/${LINE_ID}/?${encodedMessage}`;
+
+            showModal(
+                '確認',
+                'これからLINEアプリが開きます。\nトーク画面の入力欄に予約内容が自動でセットされますので、そのまま「送信」を押してください。',
+                () => {
+                    window.open(lineUrl, '_blank');
+                }
+            );
+        }
+    </script>
+</body>
+</html>
